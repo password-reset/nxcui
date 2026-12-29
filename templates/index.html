@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>nxcui — operator console</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="console-app">
+  <!-- top command bar -->
+  <header id="topbar">
+    <div class="brand">
+      <span class="logo">nxc<span class="logo-ui">ui</span></span>
+      <span class="brand-sub">operator console</span>
+    </div>
+    <div class="top-ws">
+      <span class="micro">workspace</span>
+      <select id="ws-select" title="Active nxc workspace (runs read & write here)"></select>
+      <button id="btn-new-ws" class="btn ghost tiny" title="Create a new workspace">＋</button>
+      <button id="btn-del-ws" class="btn ghost tiny" title="Delete the selected workspace">🗑</button>
+    </div>
+    <div class="top-spacer"></div>
+    <input id="global-search" type="search" placeholder="Search targets / creds…" autocomplete="off">
+    <span id="version" class="pill" title="installed nxc version">…</span>
+    <span id="led-nxc" class="led" title="nxc status"></span>
+    <button id="btn-refresh" class="btn ghost" title="Re-read options from the installed nxc">↻ Refresh</button>
+    <button id="btn-update" class="btn ghost" title="pipx upgrade netexec">⬆ Update</button>
+  </header>
+
+  <!-- primary tab strip -->
+  <nav id="tabstrip">
+    <button class="vtab" data-tab="dashboard">▦ Dashboard</button>
+    <button class="vtab" data-tab="targets">◎ Targets</button>
+    <button class="vtab" data-tab="sessions">⚡ Sessions</button>
+    <button class="vtab" data-tab="playbook">📋 Playbook</button>
+    <button class="vtab" data-tab="loot">🗝 Loot</button>
+    <span class="tabstrip-tasks" id="task-tabs"></span>
+    <button id="btn-new-task" class="vtab new-task" title="New task">＋ Task</button>
+  </nav>
+
+  <!-- main stage: one panel per tab -->
+  <main id="stage">
+    <section class="panel" data-panel="dashboard" hidden></section>
+    <section class="panel" data-panel="targets" hidden></section>
+    <section class="panel" data-panel="sessions" hidden></section>
+    <section class="panel" data-panel="playbook" hidden></section>
+    <section class="panel" data-panel="loot" hidden></section>
+    <div id="task-panels"></div>
+  </main>
+
+  <!-- persistent console dock -->
+  <section id="dock" class="dock">
+    <div class="dock-head">
+      <span class="dock-title">CONSOLE</span>
+      <span id="job-tabs" class="job-tabs"></span>
+      <span class="dock-spacer"></span>
+      <button id="btn-dock-clear" class="btn ghost tiny" title="Clear finished jobs">clear</button>
+      <button id="btn-dock-toggle" class="btn ghost tiny" title="Collapse/expand">▾</button>
+    </div>
+    <pre id="console-out" class="console-out"><span class="ansi-dim">No tasks yet. Configure one in a Task tab and hit Run.</span></pre>
+  </section>
+
+  <!-- status bar -->
+  <footer id="statusbar">
+    <span class="sb-item"><span class="micro">ws</span> <b id="sb-ws">—</b></span>
+    <span class="sb-item"><span class="micro">targets</span> <b id="sb-targets">0</b></span>
+    <span class="sb-item"><span class="micro">creds</span> <b id="sb-creds">0</b></span>
+    <span class="sb-item hot"><span class="micro">pwn3d</span> <b id="sb-pwned">0</b></span>
+    <span class="sb-item"><span class="micro">jobs</span> <b id="sb-jobs">0</b></span>
+    <span class="sb-spacer"></span>
+    <span class="sb-item"><span id="sb-clock" class="mono">--:--:--</span></span>
+  </footer>
+
+  <div id="toast" class="toast"></div>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
