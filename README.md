@@ -5,10 +5,13 @@
 
 I built a web UI around [NetExec](https://github.com/Pennyw0rth/NetExec) (nxc) so you can run it from a browser.
 
+Dashboard with quick launch tasks:
 <img width="1422" height="1013" alt="nxcui-1" src="https://github.com/user-attachments/assets/f48af326-c00e-4591-b992-d2315087a2e6" />
 
+Targets view. Right click on a host and select an action:
 <img width="1421" height="1024" alt="nxcui-3" src="https://github.com/user-attachments/assets/1b00ae0e-4e5c-4d62-ad3d-62e71925e137" />
 
+Pre-defined Active Directory methodology playbooks:
 <img width="1412" height="1011" alt="nxcui-2" src="https://github.com/user-attachments/assets/010e24bd-b7db-4fdf-8bed-5552ab0ec7f6" />
 
 It introspects nxc's argparse at startup, so every protocol, option, and module from your installed version is automatically exposed.
