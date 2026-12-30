@@ -1,6 +1,6 @@
 # nxcui
 
-<img width="1024" height="1536" alt="nxcui-ailment-cure" src="https://github.com/user-attachments/assets/6d06cfc0-021f-41a7-9542-2771d3119041" />
+<img width="768" height="1152" alt="nxcui-ailment-cure" src="https://github.com/user-attachments/assets/6d06cfc0-021f-41a7-9542-2771d3119041" />
 
 
 I built a web UI around [NetExec](https://github.com/Pennyw0rth/NetExec) (nxc) so you can run it from a browser.
