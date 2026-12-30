@@ -57,6 +57,9 @@ The frontend is a single-page app (`index.html` + `app.js` + `style.css`) with n
 - Database access is read-only (`?mode=ro`).
 - Uploaded files are stored in `~/.nxc/nxcui_files/` with sanitized names.
 
+## Credits
+- [https://github.com/Pennyw0rth/NetExec](https://github.com/Pennyw0rth/NetExec)
+
 ## License
 
 MIT
